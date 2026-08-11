@@ -12,6 +12,7 @@ use Filament\Facades\Filament;
 use Filament\FilamentServiceProvider;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
+use Filament\Support\SupportServiceProvider;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Encryption\Encrypter;
@@ -56,6 +57,7 @@ class TestCase extends Orchestra
         $this->registerTestPanel();
 
         return [
+            SupportServiceProvider::class,
             FilamentServiceProvider::class,
             FilamentSocialiteServiceProvider::class,
             SocialiteServiceProvider::class,

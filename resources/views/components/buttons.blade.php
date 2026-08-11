@@ -25,6 +25,7 @@
                         :color="$provider->getColor()"
                         :outlined="$provider->getOutlined()"
                         :icon="$provider->getIcon()"
+                        :icon-alias="$provider->getIconAlias()"
                         tag="a"
                         :href="route($socialiteRoute, $key)"
                         :spa-mode="false"

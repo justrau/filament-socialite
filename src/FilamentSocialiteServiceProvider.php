@@ -6,9 +6,11 @@ use DutchCodingCompany\FilamentSocialite\View\Components\Buttons;
 use Filament\Facades\Filament;
 use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
+use Filament\Support\Facades\FilamentIcon;
 use Filament\Support\Facades\FilamentView;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\HtmlString;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -34,6 +36,12 @@ class FilamentSocialiteServiceProvider extends PackageServiceProvider
     {
         Blade::componentNamespace('DutchCodingCompany\FilamentSocialite\View\Components', 'filament-socialite');
         Blade::component('buttons', Buttons::class);
+
+        FilamentIcon::register([
+            Provider::GOOGLE_ICON_ALIAS => new HtmlString(
+                view()->make('filament-socialite::icons.google')->render(),
+            ),
+        ]);
 
         FilamentAsset::register([
             Css::make('filament-socialite-styles', __DIR__.'/../resources/dist/plugin.css')->loadedOnRequest(),

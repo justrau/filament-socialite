@@ -10,6 +10,8 @@ use Illuminate\Support\Str;
 
 class Provider
 {
+    public const GOOGLE_ICON_ALIAS = 'filament-socialite-google';
+
     use EvaluatesClosures;
     use CanBeHidden;
 
@@ -18,6 +20,8 @@ class Provider
     protected string $label;
 
     protected string | null $icon = null;
+
+    protected bool $hasConfiguredIcon = false;
 
     /**
      * @var string | array{50: string, 100: string, 200: string, 300: string, 400: string, 500: string, 600: string, 700: string, 800: string, 900: string, 950: string} | null
@@ -87,6 +91,7 @@ class Provider
     public function icon(string | null $icon): static
     {
         $this->icon = $icon;
+        $this->hasConfiguredIcon = true;
 
         return $this;
     }
@@ -94,6 +99,18 @@ class Provider
     public function getIcon(): string | null
     {
         return $this->icon;
+    }
+
+    public function getIconAlias(): ?string
+    {
+        if ($this->hasConfiguredIcon) {
+            return null;
+        }
+
+        return match ($this->getName()) {
+            'google' => self::GOOGLE_ICON_ALIAS,
+            default => null,
+        };
     }
 
     /**
