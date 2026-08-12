@@ -9,6 +9,7 @@ use DutchCodingCompany\FilamentSocialite\Exceptions\ProviderNotConfigured;
 use Filament\Contracts\Plugin;
 use Filament\Facades\Filament;
 use Filament\Panel;
+use Filament\Support\Assets\Css;
 use Illuminate\Contracts\Auth\Factory;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Contracts\Config\Repository;
@@ -76,6 +77,10 @@ class FilamentSocialitePlugin implements Plugin
     public function register(Panel $panel): void
     {
         $this->panelId = $panel->getId();
+
+        $panel->assets([
+            Css::make('filament-socialite-styles', __DIR__.'/../resources/css/plugin.css'),
+        ], package: 'filament-socialite');
     }
 
     public function boot(Panel $panel): void

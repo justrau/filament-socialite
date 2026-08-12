@@ -4,8 +4,6 @@ namespace DutchCodingCompany\FilamentSocialite;
 
 use DutchCodingCompany\FilamentSocialite\View\Components\Buttons;
 use Filament\Facades\Filament;
-use Filament\Support\Assets\Css;
-use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentIcon;
 use Filament\Support\Facades\FilamentView;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -42,10 +40,6 @@ class FilamentSocialiteServiceProvider extends PackageServiceProvider
                 view()->make('filament-socialite::icons.google')->render(),
             ),
         ]);
-
-        FilamentAsset::register([
-            Css::make('filament-socialite-styles', __DIR__.'/../resources/dist/plugin.css')->loadedOnRequest(),
-        ], package: 'filament-socialite');
 
         FilamentView::registerRenderHook(
             'panels::auth.login.form.after',
