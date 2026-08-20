@@ -3,6 +3,8 @@
 return [
     'login-via' => 'Or log in via',
 
+    'last-used' => 'Last used',
+
     'login-failed' => 'Login failed, please try again.',
 
     'user-not-allowed' => 'Your email is not part of a domain that is allowed.',

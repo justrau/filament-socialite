@@ -33,6 +33,7 @@ class Buttons extends Component
             'visibleProviders' => array_filter($providers, fn (Provider $provider) => $provider->isVisible()),
             'socialiteRoute' => $this->plugin->getRoute(),
             'messageBag' => $messageBag,
+            'lastUsedProvider' => request()->cookie(FilamentSocialitePlugin::LAST_LOGIN_COOKIE),
         ]);
     }
 }

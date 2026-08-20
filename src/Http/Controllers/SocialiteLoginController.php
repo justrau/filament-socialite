@@ -11,6 +11,7 @@ use Filament\Support\Concerns\EvaluatesClosures;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Laravel\Socialite\Contracts\User as SocialiteUserContract;
 use Laravel\Socialite\Facades\Socialite;
@@ -88,6 +89,15 @@ class SocialiteLoginController extends Controller
     {
         // Log the user in
         $this->plugin()->getGuard()->login($socialiteUser->getUser(), $this->plugin()->getRememberLogin());
+
+        // Remember this provider as the last used login method. Queued after
+        // the guard login so it overwrites the "credentials" value queued by
+        // the package's Illuminate login event listener.
+        Cookie::queue(
+            FilamentSocialitePlugin::LAST_LOGIN_COOKIE,
+            $provider,
+            FilamentSocialitePlugin::LAST_LOGIN_COOKIE_DURATION,
+        );
 
         // Dispatch the login event
         Events\Login::dispatch($socialiteUser, $oauthUser);

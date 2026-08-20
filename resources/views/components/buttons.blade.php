@@ -25,6 +25,8 @@
                     :outlined="$provider->getOutlined()"
                     :icon="$provider->getIcon()"
                     :icon-alias="$provider->getIconAlias()"
+                    :badge="($lastUsedProvider ?? null) === $key ? __('filament-socialite::auth.last-used') : null"
+                    badge-color="gray"
                     tag="a"
                     :href="route($socialiteRoute, $key)"
                     :spa-mode="false"

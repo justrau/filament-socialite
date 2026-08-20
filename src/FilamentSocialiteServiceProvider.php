@@ -6,8 +6,11 @@ use DutchCodingCompany\FilamentSocialite\View\Components\Buttons;
 use Filament\Facades\Filament;
 use Filament\Support\Facades\FilamentIcon;
 use Filament\Support\Facades\FilamentView;
+use Illuminate\Auth\Events\Login as AuthLoginEvent;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\HtmlString;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
@@ -40,6 +43,45 @@ class FilamentSocialiteServiceProvider extends PackageServiceProvider
                 view()->make('filament-socialite::icons.google')->render(),
             ),
         ]);
+
+        // Remember a plain email & password login as the last used method.
+        // A socialite login also fires this event via the guard, but the
+        // socialite controller queues the provider cookie afterwards, which
+        // replaces this queued value.
+        Event::listen(AuthLoginEvent::class, static function (AuthLoginEvent $event): void {
+            $panel = Filament::getCurrentPanel();
+
+            if (! $panel?->hasPlugin('filament-socialite')) {
+                return;
+            }
+
+            if ($event->guard !== $panel->getAuthGuard()) {
+                return;
+            }
+
+            Cookie::queue(
+                FilamentSocialitePlugin::LAST_LOGIN_COOKIE,
+                FilamentSocialitePlugin::LAST_LOGIN_CREDENTIALS,
+                FilamentSocialitePlugin::LAST_LOGIN_COOKIE_DURATION,
+            );
+        });
+
+        FilamentView::registerRenderHook(
+            'panels::auth.login.form.before',
+            static function (): ?string {
+                $panel = Filament::getCurrentPanel();
+
+                if (! $panel?->hasPlugin('filament-socialite')) {
+                    return null;
+                }
+
+                if (request()->cookie(FilamentSocialitePlugin::LAST_LOGIN_COOKIE) !== FilamentSocialitePlugin::LAST_LOGIN_CREDENTIALS) {
+                    return null;
+                }
+
+                return Blade::render('<div class="fi-socialite-last-used-hint"><x-filament::badge color="gray">{{ __(\'filament-socialite::auth.last-used\') }}</x-filament::badge></div>');
+            },
+        );
 
         FilamentView::registerRenderHook(
             'panels::auth.login.form.after',

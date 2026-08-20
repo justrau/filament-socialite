@@ -23,6 +23,22 @@ class FilamentSocialitePlugin implements Plugin
     use Traits\Models;
 
     /**
+     * Cookie that remembers which login method was last used, so the login
+     * page can show a "Last used" hint next to it.
+     */
+    public const LAST_LOGIN_COOKIE = 'filament_socialite_last_login';
+
+    /**
+     * Cookie value for the email & password form, as opposed to a provider key.
+     */
+    public const LAST_LOGIN_CREDENTIALS = 'credentials';
+
+    /**
+     * Lifetime of the last-login cookie, in minutes (one year).
+     */
+    public const LAST_LOGIN_COOKIE_DURATION = 60 * 24 * 365;
+
+    /**
      * @var array<string, \DutchCodingCompany\FilamentSocialite\Provider>
      */
     protected array $providers = [];
