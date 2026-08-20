@@ -55,7 +55,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/*
+ * Overlay the badge on the email label row of the login form. The hint is a
+ * zero-height grid row rendered just before the form, so the form's first
+ * line sits exactly one page row-gap (--spacing * 6) below it.
+ */
 .fi-socialite-last-used-hint {
-    display: flex;
-    justify-content: flex-end;
+    position: relative;
+    height: 0;
+}
+
+.fi-socialite-last-used-hint .fi-badge {
+    position: absolute;
+    top: calc(var(--spacing, 0.25rem) * 6 - 2px);
+    inset-inline-end: 0;
 }
