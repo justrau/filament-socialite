@@ -70,3 +70,15 @@
     top: calc(var(--spacing, 0.25rem) * 6 - 2px);
     inset-inline-end: 0;
 }
+
+/*
+ * Filament's button badge is a counter pill that hangs off the corner. Pull it
+ * inside the button's right edge so it matches the badge above the credentials
+ * form: same size, right-aligned, sitting on the row's top border.
+ */
+.fi-socialite .fi-btn-badge-ctn {
+    inset-inline-start: auto;
+    inset-inline-end: calc(var(--spacing, 0.25rem) * 2);
+    --tw-translate-x: 0;
+    translate: 0 -50%;
+}
