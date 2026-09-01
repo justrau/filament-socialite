@@ -23,7 +23,10 @@
                 <x-filament::button
                     :color="$provider->getColor()"
                     :outlined="$provider->getOutlined()"
-                    :icon="$provider->getIcon()"
+                    {{-- The alias is resolved eagerly because Filament v4's button
+                         only renders an icon when :icon itself is set; v5 also
+                         accepts a bare :icon-alias, but this works on both. --}}
+                    :icon="$provider->getIcon() ?? \Filament\Support\Facades\FilamentIcon::resolve($provider->getIconAlias() ?? [])"
                     :icon-alias="$provider->getIconAlias()"
                     :badge="($lastUsedProvider ?? null) === $key ? __('filament-socialite::auth.last-used') : null"
                     badge-color="gray"
