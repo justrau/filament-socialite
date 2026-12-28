@@ -105,26 +105,44 @@
 }
 
 /*
- * Filament's link badge is a counter pill over the corner of the text. Put it
- * below the text, in the size of the others: beside it, the badge would push
- * the text off the middle line of the card.
+ * The badge hangs off the top right corner of the link, so the link stays on
+ * the middle line of the card. Its box reaches from that corner to the edge of
+ * the form (the link stands in the middle of it): a longer text, or a narrower
+ * screen, moves the badge to the left over the link and not out of the card.
  */
-.fi-socialite-email-link {
-    flex-direction: column;
-}
-
-.fi-socialite-email-link.fi-link .fi-link-label {
-    align-self: center;
+.fi-socialite-email {
+    container-type: inline-size;
 }
 
 .fi-socialite-email-link .fi-link-badge-ctn {
-    position: static;
+    top: auto;
+    bottom: calc(100% - 0.25rem);
+    inset-inline-start: calc(100% - 0.5rem);
+    inset-inline-end: calc((100% - 100cqi) / 2);
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+    background-color: transparent;
+    pointer-events: none;
     translate: none;
 }
 
+/* Takes the free space, so a badge that fits starts at the corner. */
+.fi-socialite-email-link .fi-link-badge-ctn::after {
+    content: '';
+    flex: 1 1 0;
+}
+
 .fi-socialite-email-link .fi-badge {
+    flex-shrink: 0;
     padding: 0.125rem 0.5rem;
     letter-spacing: normal;
+    pointer-events: auto;
+}
+
+/* Filament's dark badge is see-through, and here it can lie over the text. */
+.fi-socialite-email-link .fi-badge:where(.dark, .dark *) {
+    background-color: var(--gray-800, #1f2937);
 }
 
 /*
