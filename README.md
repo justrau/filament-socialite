@@ -295,6 +295,30 @@ FilamentSocialitePlugin::make()
     ]),
 ```
 
+## Login page with the providers first
+
+By default, the buttons appear below the email & password form. To show the buttons first, with the form behind a "Log in with email" link below them, use the login page of this package in your panel:
+
+```php
+->login(\DutchCodingCompany\FilamentSocialite\Pages\Login::class)
+```
+
+The form opens when the user clicks the link, and also after a wrong password. If no provider is visible, the form is there at once. This page has no divider, also when `showDivider` is on.
+
+If you have your own login page, add the trait to it:
+
+```php
+use DutchCodingCompany\FilamentSocialite\Traits\ShowsProvidersFirst;
+use Filament\Auth\Pages\Login as BaseLogin;
+
+class Login extends BaseLogin
+{
+    use ShowsProvidersFirst;
+}
+```
+
+The trait replaces the `content()` method of the page. Changes to the form itself, for example in `form()`, keep working.
+
 ## Stateless Authentication
 You can add `stateless` parameters to the provider configuration in the config/services.php config file, for example:
 

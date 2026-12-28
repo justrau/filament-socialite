@@ -82,3 +82,43 @@
     --tw-translate-x: 0;
     translate: 0 -50%;
 }
+
+/*
+ * The login page that shows the providers first. The closed form leaves an
+ * empty row in the grid, so the gap above it belongs to the form itself.
+ */
+.fi-socialite-email > .fi-sc {
+    row-gap: 0;
+}
+
+.fi-socialite-email-form {
+    margin-top: 1.5rem;
+}
+
+/*
+ * Filament centers the card in the window. This one grows when the form opens,
+ * so it hangs from a fixed height, or the link would move from under the mouse.
+ */
+.fi-simple-main-ctn:has(.fi-socialite-email) {
+    align-items: flex-start;
+    padding-top: 10vh;
+}
+
+/*
+ * Filament's link badge is a counter pill over the corner of the text. Put it
+ * beside the text, or below it on a narrow screen, in the size of the others.
+ */
+.fi-socialite-email-link {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.fi-socialite-email-link .fi-link-badge-ctn {
+    position: static;
+    translate: none;
+}
+
+.fi-socialite-email-link .fi-badge {
+    padding: 0.125rem 0.5rem;
+    letter-spacing: normal;
+}
