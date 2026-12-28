@@ -65,7 +65,8 @@ class LoginPicture
     /**
      * Where the left edge of the picture is on a phone, in pixels. The picture
      * is 800 pixels wide there, so -400 shows its right half. When it covers the
-     * window it is wider, one and a half times the height of the window.
+     * window it is wider, one and a half times the height of the window. It moves
+     * only when the window is narrower than the picture, as on an upright phone.
      */
     public function phoneOffset(int $pixels): static
     {

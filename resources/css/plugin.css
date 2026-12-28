@@ -276,6 +276,11 @@
 
     &:has(> .fi-socialite-picture-dark-sky) {
         --fi-socialite-on-sky: #fff;
+
+        /* Filament's own hover colour is see-through, and the text of the button is dark. */
+        .fi-socialite-providers .fi-btn.fi-outlined:hover {
+            background-color: var(--gray-100, #f3f4f6);
+        }
     }
 
     /* A message from the provider moves the link down, and the picture with it. */
