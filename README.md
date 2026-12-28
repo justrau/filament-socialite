@@ -321,6 +321,36 @@ class Login extends BaseLogin
 
 The trait replaces the `content()` method of the page. Changes to the form itself, for example in `form()`, keep working.
 
+## Picture behind the login page
+
+To show a picture behind the login page, with the form on its empty side, add it to the plugin:
+
+```php
+use DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin;
+use DutchCodingCompany\FilamentSocialite\LoginPicture;
+
+FilamentSocialitePlugin::make()
+    ->loginPicture(
+        LoginPicture::make(fn () => asset('images/login.webp'))
+            // The plain colour above the picture on phones.
+            ->sky('#B2C9BD')
+            // The empty side of the picture: left, middle (default) or right.
+            ->formOnThe('left')
+            // Where the left edge of the picture is on phones. The picture is 800 pixels wide there.
+            ->phoneOffset(-410)
+            // White text on the sky.
+            ->onDarkSky(false)
+    ),
+```
+
+The picture must have the proportions 3:2, for example 1536 x 1024 pixels. The URL, the colour and `onDarkSky` can be closures. They are evaluated each time the page is shown, so the picture can change with the season. When the URL is empty, the pages stay as they are.
+
+The picture is on all pages of Filament's simple layout that a guest sees: login, registration and password reset. These pages are always light, also in dark mode. Pages for users who are logged in do not change.
+
+On phones the picture starts 280 pixels from the top, or lower on a high screen. If your logo moves the link further down, set the CSS variable `--fi-socialite-picture-top` on `.fi-simple-layout`.
+
+After an update of this package, run `php artisan filament:assets` to publish the stylesheet.
+
 ## Stateless Authentication
 You can add `stateless` parameters to the provider configuration in the config/services.php config file, for example:
 

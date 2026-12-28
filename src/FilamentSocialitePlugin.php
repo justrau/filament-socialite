@@ -10,10 +10,12 @@ use Filament\Contracts\Plugin;
 use Filament\Facades\Filament;
 use Filament\Panel;
 use Filament\Support\Assets\Css;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\Auth\Factory;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Str;
 
 class FilamentSocialitePlugin implements Plugin
@@ -61,6 +63,8 @@ class FilamentSocialitePlugin implements Plugin
 
     protected bool $showDivider = true;
 
+    protected ?LoginPicture $loginPicture = null;
+
     public function __construct(
         protected Repository $config,
         protected Factory $auth,
@@ -104,6 +108,14 @@ class FilamentSocialitePlugin implements Plugin
                 }
             },
         ], package: 'filament-socialite');
+
+        // Every page of the simple layout is for guests, except for those with the user menu.
+        $panel->renderHook(
+            PanelsRenderHook::SIMPLE_LAYOUT_START,
+            fn (): string => blank($this->loginPicture?->getUrl()) || $panel->auth()->check()
+                ? ''
+                : Blade::render('<x-filament-socialite::login-picture :picture="$picture" />', ['picture' => $this->loginPicture]),
+        );
     }
 
     public function boot(Panel $panel): void
@@ -218,6 +230,16 @@ class FilamentSocialitePlugin implements Plugin
     public function getShowDivider(): bool
     {
         return $this->showDivider;
+    }
+
+    /**
+     * A picture behind the login page and the other pages for guests, such as the password reset.
+     */
+    public function loginPicture(?LoginPicture $picture): static
+    {
+        $this->loginPicture = $picture;
+
+        return $this;
     }
 
     public function getPanel(): Panel
