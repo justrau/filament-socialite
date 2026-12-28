@@ -95,7 +95,14 @@ class FilamentSocialitePlugin implements Plugin
         $this->panelId = $panel->getId();
 
         $panel->assets([
-            Css::make('filament-socialite-styles', __DIR__.'/../resources/css/plugin.css'),
+            // The package name below is a folder and no Composer name, so Filament would add its own
+            // version to the address, and browsers would keep an old copy of the stylesheet.
+            new class('filament-socialite-styles', __DIR__.'/../resources/css/plugin.css') extends Css {
+                public function getVersion(): string
+                {
+                    return (string) md5_file((string) $this->getPath());
+                }
+            },
         ], package: 'filament-socialite');
     }
 
