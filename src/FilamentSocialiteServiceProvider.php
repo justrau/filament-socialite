@@ -2,6 +2,7 @@
 
 namespace DutchCodingCompany\FilamentSocialite;
 
+use DutchCodingCompany\FilamentSocialite\Traits\ShowsProvidersFirst;
 use DutchCodingCompany\FilamentSocialite\View\Components\Buttons;
 use Filament\Facades\Filament;
 use Filament\Support\Facades\FilamentIcon;
@@ -68,7 +69,12 @@ class FilamentSocialiteServiceProvider extends PackageServiceProvider
 
         FilamentView::registerRenderHook(
             'panels::auth.login.form.before',
-            static function (): ?string {
+            static function (array $scopes = []): ?string {
+                // The link that opens the form has the badge there.
+                if (in_array(ShowsProvidersFirst::class, $scopes, true)) {
+                    return null;
+                }
+
                 $panel = Filament::getCurrentPanel();
 
                 if (! $panel?->hasPlugin('filament-socialite')) {
@@ -85,7 +91,7 @@ class FilamentSocialiteServiceProvider extends PackageServiceProvider
 
         FilamentView::registerRenderHook(
             'panels::auth.login.form.after',
-            static function (): ?string {
+            static function (array $scopes = []): ?string {
                 $panel = Filament::getCurrentPanel();
 
                 if (! $panel?->hasPlugin('filament-socialite')) {
@@ -95,7 +101,11 @@ class FilamentSocialiteServiceProvider extends PackageServiceProvider
                 /** @var \DutchCodingCompany\FilamentSocialite\FilamentSocialitePlugin $plugin */
                 $plugin = $panel->getPlugin('filament-socialite');
 
-                return Blade::render('<x-filament-socialite::buttons :show-divider="'.($plugin->getShowDivider() ? 'true' : 'false').'" />');
+                // The divider parts the buttons from the form above them, so it
+                // has nothing to part where the buttons come first.
+                $showDivider = $plugin->getShowDivider() && ! in_array(ShowsProvidersFirst::class, $scopes, true);
+
+                return Blade::render('<x-filament-socialite::buttons :show-divider="'.($showDivider ? 'true' : 'false').'" />');
             },
         );
 
