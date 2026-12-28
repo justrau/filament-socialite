@@ -339,6 +339,7 @@
     }
 
     form .fi-link.fi-color-primary {
+        --text: var(--gray-950, #030712);
         text-decoration: underline;
         text-underline-offset: 4px;
     }

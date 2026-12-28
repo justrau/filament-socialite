@@ -345,7 +345,7 @@ FilamentSocialitePlugin::make()
 
 The picture must have the proportions 3:2, for example 1536 x 1024 pixels. The URL, the colour and `onDarkSky` can be closures. They are evaluated each time the page is shown, so the picture can change with the season. When the URL is empty, the pages stay as they are.
 
-The picture is on all pages of Filament's simple layout that a guest sees: login, registration and password reset. These pages are always light, also in dark mode. Their button, links and focus rings are black, not in the primary colour of the panel. Pages for users who are logged in do not change.
+The picture is on all pages of Filament's simple layout that a guest sees: login, registration and password reset. These pages are always light, also in dark mode. The button, the links and the focus rings of the form are black, not in the primary colour of the panel. Pages for users who are logged in do not change.
 
 On phones the picture starts 280 pixels from the top, or lower on a high screen. If your logo moves the link further down, set the CSS variable `--fi-socialite-picture-top` on `.fi-simple-layout`.
 
