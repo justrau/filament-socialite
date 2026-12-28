@@ -51,6 +51,7 @@ class ProvidersFirstLoginTest extends TestCase
             ->pages([Dashboard::class]);
 
         $plugin = static fn (): FilamentSocialitePlugin => FilamentSocialitePlugin::make()->providers([
+            Provider::make('gitlab')->label('GitLab')->icon(null)->hidden(),
             Provider::make('github')
                 ->label('GitHub')
                 ->icon(null)
@@ -78,6 +79,8 @@ class ProvidersFirstLoginTest extends TestCase
     {
         $page = $this->loginPage();
 
+        $this->assertSeen($page, self::PROVIDERS.'//a[contains(., "GitHub")]');
+        $this->assertNotSeen($page, self::PROVIDERS.'//a[contains(., "GitLab")]');
         $this->assertCount(1, $page->query(self::PROVIDERS.'/following::button[@x-bind:aria-expanded="isOpen"]') ?: []);
         $this->assertCount(1, $page->query(self::LINK.'[contains(., "Log in with email")]/following::input[@type="email"]') ?: []);
         $this->assertSeen($page, self::CLOSED_FORM.self::FORM);
@@ -86,7 +89,7 @@ class ProvidersFirstLoginTest extends TestCase
         $this->assertNotSeen($page, self::CLOSED_FORM.self::LINK);
     }
 
-    // Would still pass if the page asked only the first provider whether it is visible.
+    // Would still pass if the page asked only the last provider whether it is visible.
     public function testFormIsThereAtOnceWithoutAVisibleProvider(): void
     {
         config()->set('services.github.visible', false);
@@ -112,6 +115,8 @@ class ProvidersFirstLoginTest extends TestCase
     // Would still pass if the form did not listen to the event (the next test checks that it does).
     public function testWrongPasswordDispatchesTheEventThatOpensTheForm(): void
     {
+        $this->createUser();
+
         Livewire::test(Login::class)
             ->fillForm(['email' => 'jane@example.com', 'password' => 'wrong'])
             ->call('authenticate')
@@ -167,13 +172,7 @@ class ProvidersFirstLoginTest extends TestCase
     // Would still pass if the challenge accepted any code.
     public function testMultiFactorStepIsTheOneOfFilament(): void
     {
-        config()->set('auth.providers.users.model', User::class);
-
-        User::query()->forceCreate([
-            'name' => 'Jane',
-            'email' => 'jane@example.com',
-            'password' => bcrypt('secret'),
-        ]);
+        $this->createUser();
 
         $html = Livewire::test(Login::class)
             ->fillForm(['email' => 'jane@example.com', 'password' => 'secret'])
@@ -189,6 +188,17 @@ class ProvidersFirstLoginTest extends TestCase
         $this->assertNotSeen($page, self::CLOSED_FORM);
         $this->assertNotSeen($page, self::LINK);
         $this->assertNotSeen($page, self::FORM);
+    }
+
+    protected function createUser(): void
+    {
+        config()->set('auth.providers.users.model', User::class);
+
+        User::query()->forceCreate([
+            'name' => 'Jane',
+            'email' => 'jane@example.com',
+            'password' => bcrypt('secret'),
+        ]);
     }
 
     protected function loginPage(?string $panel = null, ?string $lastUsed = null): DOMXPath

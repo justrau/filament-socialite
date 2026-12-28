@@ -69,7 +69,7 @@ trait ShowsProvidersFirst
                     'x-on:invalid.capture' => 'isOpen = true',
                     // Alpine shows the form in the next frame, and a hidden field takes no focus.
                     // A field of the form that got it meanwhile keeps it.
-                    'x-effect' => "isOpen && requestAnimationFrame(() => requestAnimationFrame(() => \$el.contains(document.activeElement) || \$el.querySelector('input')?.focus()))",
+                    'x-effect' => "isOpen && requestAnimationFrame(() => requestAnimationFrame(() => \$el.contains(document.activeElement) || \$el.querySelector('.fi-sc-form input:not([type=hidden], :disabled)')?.focus()))",
                 ]),
             ])->extraAttributes([
                 'class' => 'fi-socialite-email',

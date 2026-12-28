@@ -303,7 +303,9 @@ By default, the buttons appear below the email & password form. To show the butt
 ->login(\DutchCodingCompany\FilamentSocialite\Pages\Login::class)
 ```
 
-The form opens when the user clicks the link, and also after a wrong password. If no provider is visible, the form is there at once. This page has no divider, also when `showDivider` is on.
+The form opens when the user clicks the link, and also after a wrong password. If no provider is visible, the form is there at once. There is no divider above the buttons, also when `showDivider` is on. The multi-factor step keeps the ordinary layout, with the divider.
+
+Content that your app adds to the render hook `PanelsRenderHook::AUTH_LOGIN_FORM_AFTER` appears above the link, with the buttons. Content in `PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE` appears inside the closed form.
 
 If you have your own login page, add the trait to it:
 

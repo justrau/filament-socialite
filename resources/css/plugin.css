@@ -123,8 +123,12 @@
     letter-spacing: normal;
 }
 
-/* Under the mouse, underline the text of the link and not the badge. */
-.fi-socialite-email-link:is(:hover, :focus-visible) {
+/*
+ * Under the mouse and on focus, underline the text of the link and not the
+ * badge. Older Filament versions have no element around the text: there the
+ * underline of the whole link stays, because nothing else shows the focus.
+ */
+.fi-socialite-email-link:has(.fi-link-label):is(:hover, :focus-visible) {
     text-decoration-line: none;
 }
 
