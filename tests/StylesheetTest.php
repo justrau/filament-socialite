@@ -24,6 +24,32 @@ class StylesheetTest extends TestCase
         $this->assertStringContainsString('class="fi-socialite"', $content);
     }
 
+    // Would still pass if a site published the stylesheet late, after the address changed.
+    public function testAddressOfTheStylesheetChangesWithTheStylesheetOfThisPackage(): void
+    {
+        [$style] = FilamentAsset::getStyles(['filament-socialite']);
+        $original = $style->getVersion();
+        $path = tempnam(sys_get_temp_dir(), 'filament-socialite');
+
+        try {
+            File::copy(__DIR__.'/../resources/css/plugin.css', $path);
+            $class = $style::class;
+            $copy = new $class('filament-socialite-styles', $path);
+
+            $this->assertSame($original, $copy->getVersion());
+
+            // As long as before, so that a version from the length of the file would not do.
+            File::replaceInFile('position: absolute', 'position: relative', $path);
+
+            $this->assertNotSame($original, $copy->getVersion());
+        } finally {
+            File::delete($path);
+        }
+
+        $this->assertSame('css/filament-socialite/filament-socialite-styles.css', $style->getRelativePublicPath());
+        $this->assertStringEndsWith('/css/filament-socialite/filament-socialite-styles.css?v='.$original, $style->getHref());
+    }
+
     public function testStylesheetIsScopedAndDoesNotContainATailwindReset(): void
     {
         $stylesheet = File::get(__DIR__.'/../resources/css/plugin.css');

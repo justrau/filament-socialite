@@ -242,3 +242,230 @@
 .fi-socialite-email-link:is(:hover, :focus-visible) .fi-link-label {
     text-decoration-line: underline;
 }
+
+/*
+ * The picture behind the pages for guests, which only the setting loginPicture()
+ * adds. Phones have the plain sky, and the picture below the link. It scrolls
+ * with the page, so that the text stays on the sky.
+ */
+.fi-socialite-picture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.fi-socialite-picture img {
+    --fi-socialite-picture-width: max(800px, 100vw - var(--fi-socialite-picture-offset));
+    --fi-socialite-picture-start: max(var(--fi-socialite-picture-top, 280px), 100lvh - var(--fi-socialite-picture-width) / 1.5);
+    position: absolute;
+    top: var(--fi-socialite-picture-start);
+    left: var(--fi-socialite-picture-offset);
+    width: var(--fi-socialite-picture-width);
+    max-width: none;
+    min-height: calc(100% - var(--fi-socialite-picture-start));
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    mask-image: linear-gradient(transparent, #000 26%);
+}
+
+.fi-simple-layout:has(> .fi-socialite-picture) {
+    --fi-socialite-on-sky: var(--gray-950, #030712);
+    position: relative;
+    isolation: isolate;
+
+    &:has(> .fi-socialite-picture-dark-sky) {
+        --fi-socialite-on-sky: #fff;
+    }
+
+    /* A message from the provider moves the link down, and the picture with it. */
+    &:has(.fi-socialite-error) {
+        --fi-socialite-picture-top: 380px;
+    }
+
+    .fi-simple-main-ctn {
+        display: block;
+        padding-top: 0;
+    }
+
+    .fi-simple-main {
+        --fi-socialite-arrow-color: var(--fi-socialite-on-sky);
+        max-width: 448px;
+        margin: 0;
+        padding: 56px 24px 32px;
+        background: none;
+        box-shadow: none;
+    }
+
+    /* What stands on the sky. */
+    .fi-simple-header {
+        align-items: flex-start;
+    }
+
+    .fi-simple-header :is(.fi-logo, .fi-simple-header-heading, .fi-simple-header-subheading, .fi-link, .fi-icon),
+    .fi-socialite-email-link {
+        color: var(--fi-socialite-on-sky);
+        text-align: start;
+    }
+
+    /* Older Filament versions have no element around the text. */
+    :is(.fi-simple-header .fi-link, .fi-socialite-email-link):not(:has(.fi-link-label)),
+    :is(.fi-simple-header .fi-link, .fi-socialite-email-link) .fi-link-label {
+        color: var(--fi-socialite-on-sky);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .fi-socialite-email .fi-ac {
+        justify-content: flex-start;
+    }
+
+    .fi-socialite-providers .fi-btn.fi-outlined:not(:hover) {
+        background-color: #fff;
+    }
+
+    /* The white panel: the form, and each message that would else lie on the picture. */
+    .fi-socialite-error,
+    .fi-socialite-email-form,
+    form.fi-sc-form {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #fff;
+    }
+
+    .fi-socialite-email-form form.fi-sc-form {
+        padding: 0;
+    }
+
+    .fi-socialite-last-used-hint .fi-badge {
+        top: calc(var(--spacing, 0.25rem) * 6 + 18px);
+        inset-inline-end: 20px;
+    }
+
+    .fi-socialite-email-form .fi-socialite-last-used-hint .fi-badge {
+        top: calc(var(--spacing, 0.25rem) * 6 - 2px);
+        inset-inline-end: 0;
+    }
+
+    /* Narrow windows: the bubble starts at the arrow, or further back if it would else pass the edge of the form. */
+    @media (width < 70rem) {
+        .fi-socialite-email-link .fi-link-badge-ctn {
+            display: flex;
+            justify-content: flex-end;
+            inset-inline: calc(100% + 1.875rem) calc(100% - 100cqi);
+            width: auto;
+        }
+
+        .fi-socialite-email-link[aria-expanded='true'] .fi-link-badge-ctn {
+            display: none;
+        }
+
+        .fi-socialite-email-link .fi-badge {
+            flex-shrink: 0;
+            margin-inline-end: auto;
+        }
+    }
+
+    /* Beside the form, the bubble is on the right, or on the left of a form on the right. There it has room. */
+    @media (width >= 70rem) {
+        &:is(:has(> .fi-socialite-picture:not(.fi-socialite-picture-right)):dir(ltr), :has(> .fi-socialite-picture-right):dir(rtl)) {
+            .fi-socialite-email-link .fi-link-badge-ctn,
+            &:has(.fi-socialite-email) .fi-socialite-providers:not(.fi-socialite-providers-two-columns) .fi-btn-badge-ctn {
+                inset-inline: calc(100% + 0.375rem + 58px) auto;
+            }
+
+            .fi-socialite-email-link:has(.fi-link-badge-ctn)::after,
+            &:has(.fi-socialite-email) .fi-socialite-providers:not(.fi-socialite-providers-two-columns) .fi-btn:has(.fi-btn-badge-ctn)::after {
+                inset-inline: calc(100% + 0.375rem) auto;
+                scale: -1 1;
+            }
+
+            &:dir(rtl) .fi-socialite-email-link:has(.fi-link-badge-ctn)::after,
+            &:dir(rtl):has(.fi-socialite-email) .fi-socialite-providers:not(.fi-socialite-providers-two-columns) .fi-btn:has(.fi-btn-badge-ctn)::after {
+                scale: none;
+            }
+        }
+    }
+
+    /* Tablets, and high windows: the picture is across the bottom. */
+    @media (width >= 728px) and (height >= 600px) {
+        > .fi-socialite-picture {
+            position: fixed;
+        }
+
+        > .fi-socialite-picture img {
+            top: auto;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            min-height: 0;
+        }
+
+        .fi-simple-main {
+            width: 400px;
+            margin-inline: auto;
+            padding: clamp(24px, 8vh, 72px) 0 32px;
+        }
+
+        > .fi-socialite-picture-left ~ * .fi-simple-main {
+            margin-left: 5vw;
+        }
+
+        > .fi-socialite-picture-right ~ * .fi-simple-main {
+            margin-right: 5vw;
+        }
+    }
+
+    /* Wide windows: the picture fills the page, and is cut off on the side of the form. */
+    @media (width >= 1000px) and (aspect-ratio >= 4 / 3) {
+        > .fi-socialite-picture {
+            position: fixed;
+        }
+
+        > .fi-socialite-picture img {
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            aspect-ratio: auto;
+            mask-image: none;
+        }
+
+        > .fi-socialite-picture-left img {
+            object-position: right center;
+        }
+
+        > .fi-socialite-picture-right img {
+            object-position: left center;
+        }
+
+        .fi-simple-main {
+            width: 400px;
+            margin-inline: auto;
+            padding: clamp(24px, 8vh, 160px) 0 32px;
+        }
+
+        > .fi-socialite-picture-left ~ * .fi-simple-main {
+            margin-left: max(4vw, 38.9vw - 400px);
+        }
+
+        > .fi-socialite-picture-right ~ * .fi-simple-main {
+            margin-right: max(4vw, 38.9vw - 400px);
+        }
+    }
+
+    /* Low ones show the top of the picture, or the link would lie on its land. */
+    @media (width >= 1000px) and (height <= 560px) {
+        > .fi-socialite-picture img {
+            object-position: top;
+        }
+
+        > .fi-socialite-picture-left img {
+            object-position: right top;
+        }
+
+        > .fi-socialite-picture-right img {
+            object-position: left top;
+        }
+    }
+}
