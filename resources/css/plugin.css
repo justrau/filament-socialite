@@ -106,11 +106,15 @@
 
 /*
  * Filament's link badge is a counter pill over the corner of the text. Put it
- * beside the text, or below it on a narrow screen, in the size of the others.
+ * below the text, in the size of the others: beside it, the badge would push
+ * the text off the middle line of the card.
  */
 .fi-socialite-email-link {
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
+}
+
+.fi-socialite-email-link.fi-link .fi-link-label {
+    align-self: center;
 }
 
 .fi-socialite-email-link .fi-link-badge-ctn {
