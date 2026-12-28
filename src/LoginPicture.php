@@ -20,6 +20,8 @@ class LoginPicture
 
     protected int $phoneOffset = 0;
 
+    protected bool $coversWindow = false;
+
     protected bool | Closure $isOnDarkSky = false;
 
     final public function __construct(protected string | Closure | null $url)
@@ -62,11 +64,23 @@ class LoginPicture
 
     /**
      * Where the left edge of the picture is on a phone, in pixels. The picture
-     * is 800 pixels wide there, so -400 shows its right half.
+     * is 800 pixels wide there, so -400 shows its right half. When it covers the
+     * window it is wider, one and a half times the height of the window.
      */
     public function phoneOffset(int $pixels): static
     {
         $this->phoneOffset = $pixels;
+
+        return $this;
+    }
+
+    /**
+     * The picture covers the whole window at every size, phones included, and
+     * the page stands in the middle, across and down. The side has no effect then.
+     */
+    public function coverWindow(bool $condition = true): static
+    {
+        $this->coversWindow = $condition;
 
         return $this;
     }
@@ -96,12 +110,17 @@ class LoginPicture
 
     public function getSide(): string
     {
-        return $this->side;
+        return $this->coversWindow ? 'middle' : $this->side;
     }
 
     public function getPhoneOffset(): int
     {
         return $this->phoneOffset;
+    }
+
+    public function coversWindow(): bool
+    {
+        return $this->coversWindow;
     }
 
     public function isOnDarkSky(): bool

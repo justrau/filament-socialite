@@ -3,6 +3,7 @@
     @class([
         'fi-socialite-picture',
         'fi-socialite-picture-'.$picture->getSide(),
+        'fi-socialite-picture-cover' => $picture->coversWindow(),
         'fi-socialite-picture-dark-sky' => $picture->isOnDarkSky(),
     ])
     style="--fi-socialite-picture-offset: {{ $picture->getPhoneOffset() }}px; background-color: {{ $picture->getSky() }}"

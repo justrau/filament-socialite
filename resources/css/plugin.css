@@ -488,4 +488,64 @@
             object-position: left top;
         }
     }
+
+    /*
+     * The setting coverWindow(): the picture fills the window at every size, and the page is in the middle.
+     * The page grows when the form opens, so it hangs from a fixed height, the same on all pages: where the
+     * closed page is in the middle, but higher in a low window, so that the open form fits. The two sizes are
+     * those of the page of this package with a logo of one line. svh and lvh, because they stay the same when
+     * the bars of a phone's browser come and go.
+     */
+    &:has(> .fi-socialite-picture-cover) {
+        --fi-socialite-page-top: max(24px, min(50svh - var(--fi-socialite-closed-page, 176px) / 2, 100svh - var(--fi-socialite-open-page, 500px) - 24px));
+
+        > .fi-socialite-picture {
+            position: fixed;
+            bottom: auto;
+            height: 100lvh;
+        }
+
+        > .fi-socialite-picture img {
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            aspect-ratio: auto;
+            object-position: center;
+            mask-image: none;
+        }
+
+        .fi-simple-main {
+            width: 100%;
+            margin-inline: auto;
+            padding: var(--fi-socialite-page-top) 24px 24px;
+        }
+
+        .fi-simple-header {
+            align-items: center;
+        }
+
+        .fi-simple-header :is(.fi-logo, .fi-simple-header-heading, .fi-simple-header-subheading),
+        .fi-socialite-error {
+            text-align: center;
+        }
+
+        .fi-socialite-email .fi-ac {
+            justify-content: center;
+        }
+
+        /* On phones the offset moves it, but never so far that it leaves an edge of the window empty. */
+        @media (width < 728px) {
+            > .fi-socialite-picture img {
+                object-position: min(0px, max(var(--fi-socialite-picture-offset), 100%)) center;
+            }
+        }
+
+        /* The link is in the middle, so the bubble ends at the edge of the form. */
+        @media (width < 70rem) {
+            .fi-socialite-email-link .fi-link-badge-ctn {
+                inset-inline: auto calc((100% - 100cqi) / 2);
+            }
+        }
+    }
 }

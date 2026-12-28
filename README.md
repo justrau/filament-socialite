@@ -349,6 +349,8 @@ The picture is on all pages of Filament's simple layout that a guest sees: login
 
 On phones the picture starts 280 pixels from the top, or lower on a high screen. If your logo moves the link further down, set the CSS variable `--fi-socialite-picture-top` on `.fi-simple-layout`.
 
+For a picture without an empty side, such as a pattern, add `->coverWindow()`. The picture then covers the whole window at every size, phones included, and the page stands in the middle. `formOnThe` has no effect, and on phones `phoneOffset` moves a picture that is as high as the window. The logo is at the same height on all these pages and does not move when the form opens. If your logo or fields make the page higher, set its height with the closed and with the open form in the CSS variables `--fi-socialite-closed-page` (176px) and `--fi-socialite-open-page` (500px).
+
 After an update of this package, run `php artisan filament:assets` to publish the stylesheet.
 
 ## Stateless Authentication
