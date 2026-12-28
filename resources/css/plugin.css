@@ -122,3 +122,12 @@
     padding: 0.125rem 0.5rem;
     letter-spacing: normal;
 }
+
+/* Under the mouse, underline the text of the link and not the badge. */
+.fi-socialite-email-link:is(:hover, :focus-visible) {
+    text-decoration-line: none;
+}
+
+.fi-socialite-email-link:is(:hover, :focus-visible) .fi-link-label {
+    text-decoration-line: underline;
+}
