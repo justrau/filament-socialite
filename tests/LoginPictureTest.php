@@ -16,6 +16,7 @@ use Filament\Panel;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Foundation\Auth\User;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Vite;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -162,6 +163,24 @@ class LoginPictureTest extends TestCase
         Vite::useCspNonce('abc');
 
         $this->assertStringContainsString('nonce="abc"', $this->layoutStart());
+    }
+
+    // Would still pass if the stylesheet did not know the class.
+    public function testPictureCanCoverTheWindowWithTheFormInTheMiddle(): void
+    {
+        $class = fn (LoginPicture $picture): string => $this->picture(Blade::render(
+            '<div class="fi-simple-layout"><x-filament-socialite::login-picture :picture="$picture" /></div>',
+            ['picture' => $picture],
+        ))->getAttribute('class');
+
+        $this->assertSame(
+            'fi-socialite-picture fi-socialite-picture-middle fi-socialite-picture-cover',
+            $class(LoginPicture::make('/a.webp')->coverWindow()->formOnThe('left')),
+        );
+        $this->assertSame(
+            'fi-socialite-picture fi-socialite-picture-left',
+            $class(LoginPicture::make('/a.webp')->coverWindow(false)->formOnThe('left')),
+        );
     }
 
     // Would still pass if a wrong side were found only when the page is shown.
